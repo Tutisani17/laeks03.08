@@ -1,0 +1,27 @@
+<!-- users/templates/users/bmi.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Калькулятор ИМТ</title>
+</head>
+<body>
+<h2>Калькулятор ИМТ</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Рассчитать</button>
+</form>
+
+{% if result %}
+<h3>Ваш индекс массы тела: {{ result }}</h3>
+{% endif %}
+
+<h3>Проверка ошибок:</h3>
+{% for field in form %}
+  {% for error in field.errors %}
+    <p style="color:red;">{{ field.label }}: {{ error }}</p>
+  {% endfor %}
+{% endfor %}
+</body>
+</html>
